@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MailFlow | Bulk Email Automation</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">✉</div>
+                <h2>MailFlow</h2>
+            </div>
+
+            <div class="sidebar-menu">
+                <p class="menu-label">WORKSPACE</p>
+                <a href="#dashboard" class="menu-item active" id="dashboardMenu">
+    ▦ &nbsp; Dashboard
+</a>
+                <a href="#compose-email" class="menu-item" id="composeMenu">
+    ✉ &nbsp; Compose Email
+</a>
+            </div>
+
+            
+<div class="sidebar-bottom">
+    <button type="button" class="profile-button" id="profileButton">
+        <div class="profile-icon">M</div>
+        <div class="profile-details">
+            <strong>Mail Administrator</strong>
+            <small>Bulk Email Account</small>
+        </div>
+        <span class="profile-arrow">⌄</span>
+    </button>
+
+    <div class="profile-menu" id="profileMenu">
+        <div class="profile-menu-heading">Account Information</div>
+        <div class="profile-menu-item">Application: MailFlow</div>
+        <div class="profile-menu-item">Role: Administrator</div>
+        <div class="profile-menu-item">Project: Bulk Email Automation</div>
+    </div>
+</div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Bulk Email Dashboard</h1>
+                    <p>Manage and send emails efficiently.</p>
+                </div>
+                <div class="status">
+                    <span class="status-dot"></span>
+                    System Ready
+                </div>
+            </header>
+
+            <!-- Welcome Section -->
+            <section class="welcome-section" id="dashboard">
+                <div>
+                    <h2>Welcome to MailFlow 👋</h2>
+                    <p>Send emails to multiple recipients with just one click.</p>
+                </div>
+                <div class="welcome-icon">📨</div>
+            </section>
+
+            <!-- Email Form -->
+            <section class="email-card" id="compose-email">
+
+                <div class="card-heading">
+                    <div>
+                        <h2>Compose Your Email</h2>
+                        <p>Enter recipient details and write your message below.</p>
+                    </div>
+                    <span class="compose-icon">✎</span>
+                </div>
+
+                <form id="emailForm">
+
+
+<div class="upload-section">
+    <label>Upload Recipients from CSV / Excel</label>
+
+    <div class="upload-controls">
+        <input
+            type="file"
+            id="recipientFile"
+            accept=".csv,.xlsx"
+        >
+
+        <button type="button" id="uploadFileButton" class="validate-btn">
+            <span>↑</span> Upload File
+        </button>
+    </div>
+
+    <small>Upload a spreadsheet with email addresses in the first column.</small>
+
+    <div id="uploadResult" class="result-box" aria-live="polite"></div>
+</div>
+
+                    <div class="form-group">
+                        <label for="recipients">Recipient Email Addresses</label>
+                        <textarea
+                            id="recipients"
+                            name="recipients"
+                            placeholder="Enter email addresses, one per line&#10;example@gmail.com&#10;another@gmail.com"
+                            required></textarea>
+                        <small>Enter multiple email addresses separated by commas or new lines.</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Email Subject</label>
+                        <input
+                            type="text"
+                            id="subject"
+                            name="subject"
+                            placeholder="Enter your email subject"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Email Message</label>
+                        <textarea
+                            id="message"
+                            name="message"
+                            class="message-box"
+                            placeholder="Write your email message here..."
+                            required></textarea>
+                    </div>
+
+                   
+<div class="button-group">
+
+    <button type="button" id="validateButton" class="validate-btn">
+        ✓ Validate Recipients
+    </button>
+
+    <button type="button" id="sendButton" class="send-btn" disabled>
+        ✉ Send Bulk Emails
+    </button>
+
+</div>
+
+<div id="validationResult" class="result-box" aria-live="polite"></div>
+
+<div id="sendResult" class="result-box" aria-live="polite"></div>
+
+
+                </form>
+
+                <div id="result" class="result-box" aria-live="polite"></div>
+
+            </section>
+
+            <footer>
+                © 2026 MailFlow. Bulk Email Automation System.
+            </footer>
+
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+```
